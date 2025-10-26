@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="منصة جودة الحياة للمملكة العربية السعودية - أحدث الإحصاءات السكانية حسب المناطق والتركيبة السكانية والخرائط والتقارير.">
+    <title>منصة جودة الحياة للمملكة العربية السعودية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="شعار منصة التحليل السكاني" class="logo" onerror="this.style.display='none'">
+          <span class="brand-title" data-i18n="siteTitle">منصة جودة الحياة للمملكة العربية السعودية</span>
+        </div>
+        <nav class="nav" aria-label="القائمة الرئيسية">
+          <a href="#overview" data-i18n="navHome">الرئيسية</a>
+          <a href="#quick-links" data-i18n="navQuickLinks">روابط سريعة</a>
+          <a href="#about" data-i18n="navAbout">عن المنصة</a>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <a id="loginLink" href="login.html" data-i18n="navLogin">تسجيل الدخول</a>
+          <a id="signupLink" href="signup.html" data-i18n="navSignup">إنشاء حساب</a>
+          <a id="adminLink" href="admin.html" style="display:none" data-i18n="navAdmin">لوحة التحكم</a>
+          <button id="logoutBtn" class="btn" style="display:none" data-i18n="navLogout">تسجيل الخروج</button>
+        </nav>
+        
+        <!-- Theme and Language Switchers -->
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <!-- Theme Switcher -->
+          <div class="theme-switcher">
+            <button class="theme-switch" data-theme="light" aria-pressed="true" title="الوضع الفاتح">☀️</button>
+            <button class="theme-switch" data-theme="dark" aria-pressed="false" title="الوضع المظلم">🌙</button>
+          </div>
+          
+          <!-- Language Switcher -->
+          <div class="language-switcher">
+            <button class="lang-switch" data-lang="ar" aria-pressed="true" title="العربية">ع</button>
+            <button class="lang-switch" data-lang="en" aria-pressed="false" title="English">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="content" class="site-main" role="main">
+      <section id="overview" class="hero">
+        <div class="container">
+          <h1 class="hero-title" data-i18n="heroTitle">أحدث تقدير لعدد السكان</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">تُحدّث هذه الأرقام دوريًا بالاعتماد على أحدث مصادر البيانات المتاحة.</p>
+          <div class="kpis">
+            <div class="kpi-card" aria-live="polite">
+              <div class="kpi-label" data-i18n="currentPopulationLabel">عدد السكان الحالي (تقديري)</div>
+              <div id="currentPopulation" class="kpi-value">—</div>
+              <div class="kpi-foot" id="populationUpdatedAt">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="annualGrowthLabel">نمو سنوي تقريبي</div>
+              <div id="annualGrowth" class="kpi-value">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="populationDensityLabel">الكثافة السكانية (نسمة/كم²)</div>
+              <div id="populationDensity" class="kpi-value">—</div>
+            </div>
+          </div>
+
+          <div class="quick-stats">
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="maleLabel">الذكور</div>
+              <div id="malePercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="femaleLabel">الإناث</div>
+              <div id="femalePercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="under18Label">أقل من 18 سنة</div>
+              <div id="under18Percent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="over65Label">+65 سنة</div>
+              <div id="over65Percent" class="stat-value">—</div>
+            </div>
+          </div>
+
+          <!-- Additional Statistics -->
+          <div class="quick-stats" style="margin-top: 16px;">
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="marriedLabel">المتزوجون</div>
+              <div id="marriedPercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="singleLabel">العزاب</div>
+              <div id="singlePercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="employedLabel">الموظفون</div>
+              <div id="employedPercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="unemployedLabel">العاطلون</div>
+              <div id="unemployedPercent" class="stat-value">—</div>
+            </div>
+          </div>
+
+          <!-- Education Statistics -->
+          <div class="quick-stats" style="margin-top: 16px;">
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="primaryLabel">الابتدائية</div>
+              <div id="primaryPercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="middleLabel">المتوسطة</div>
+              <div id="middlePercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="secondaryLabel">الثانوية</div>
+              <div id="secondaryPercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="universityLabel">الجامعة</div>
+              <div id="universityPercent" class="stat-value">—</div>
+            </div>
+          </div>
+
+          <!-- Nationality Statistics -->
+          <div class="quick-stats" style="margin-top: 16px;">
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="saudiLabel">السعوديون</div>
+              <div id="saudiPercent" class="stat-value">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" data-i18n="foreignLabel">الأجانب</div>
+              <div id="foreignPercent" class="stat-value">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quick-links" class="section">
+        <div class="container">
+          <h2 class="section-title" data-i18n="quickLinksTitle">روابط سريعة</h2>
+          <div class="cards">
+            <a class="card" href="regions.html">
+              <div class="card-title" data-i18n="regionalDataTitle">البيانات حسب المناطق</div>
+              <div class="card-desc" data-i18n="regionalDataDesc">مشاهدة التعداد لكل منطقة ومحافظة ومدينة.</div>
+            </a>
+            <a class="card" href="demographics.html">
+              <div class="card-title" data-i18n="demographicsTitle">التركيبة السكانية</div>
+              <div class="card-desc" data-i18n="demographicsDesc">توزيع حسب الجنس والفئات العمرية والتعليم.</div>
+            </a>
+            <a class="card" href="maps.html">
+              <div class="card-title" data-i18n="mapsReportsTitle">الخرائط والتقارير</div>
+              <div class="card-desc" data-i18n="mapsReportsDesc">عرض مرئي تفاعلي للبيانات السكانية.</div>
+            </a>
+            <a class="card" href="downloads.html">
+              <div class="card-title" data-i18n="downloadCenterTitle">مركز التحميل</div>
+              <div class="card-desc" data-i18n="downloadCenterDesc">تنزيل ملفات CSV وExcel وتقارير PDF.</div>
+            </a>
+            <a class="card" href="faq.html">
+              <div class="card-title" data-i18n="faqSupportTitle">الأسئلة الشائعة والدعم</div>
+              <div class="card-desc" data-i18n="faqSupportDesc">إجابات حول المنهجية وكيفية استخدام الموقع.</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <h2 class="section-title" data-i18n="aboutTitle">عن المنصة</h2>
+          <p data-i18n="aboutText">
+            منصة إلكترونية رسمية تهدف إلى توفير معلومات دقيقة ومحدثة عن عدد السكان.
+            تُستخدم هذه البيانات لدعم التخطيط الوطني واتخاذ القرارات وتمكين الباحثين والمواطنين.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> <span data-i18n="footerCopyright">منصة التحليل السكاني</span></div>
+        <div class="footer-links">
+          <a href="#" aria-disabled="true" data-i18n="privacyPolicy">سياسة الخصوصية</a>
+          <a href="#" aria-disabled="true" data-i18n="termsOfService">شروط الاستخدام</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { getCurrentUser, logout } from './scripts/auth.js';
+      import './scripts/i18n.js';
+      const logoutBtn = document.getElementById('logoutBtn');
+      const loginLink = document.getElementById('loginLink');
+      const signupLink = document.getElementById('signupLink');
+      const adminLink = document.getElementById('adminLink');
+      const user = getCurrentUser();
+      if (user) {
+        logoutBtn.style.display = 'inline-block';
+        if (loginLink) loginLink.style.display = 'none';
+        if (signupLink) signupLink.style.display = 'none';
+        if (adminLink && user.role === 'admin') adminLink.style.display = 'inline';
+        logoutBtn.addEventListener('click', () => { logout(); window.location.reload(); });
+      } else {
+        if (loginLink) loginLink.style.display = 'inline';
+        if (signupLink) signupLink.style.display = 'inline';
+        if (adminLink) adminLink.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      }
+    </script>
+    <script src="scripts/data-embedded.js"></script>
+    <script src="scripts/main.js" defer></script>
+  </body>
+  </html>
+
+
